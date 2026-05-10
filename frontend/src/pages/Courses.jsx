@@ -76,8 +76,9 @@ const Courses = () => {
     const fetchCourses = async () => {
       try {
         const data = await getAllCoursesAPI()
-        setCourses(data)
-        setFiltered(data)
+
+        setCourses(data.courses)
+        setFiltered(data.courses)
       } catch (err) {
         setError(err.message)
       } finally {

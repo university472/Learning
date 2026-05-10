@@ -84,7 +84,7 @@ const FeaturedCourses = () => {
     const fetchCourses = async () => {
       try {
         const data = await getAllCoursesAPI()
-        setCourses(data)
+        setCourses(data.courses)
       } catch (err) {
         setError(err.message)
       } finally {

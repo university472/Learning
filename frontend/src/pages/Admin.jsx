@@ -40,7 +40,7 @@ const Admin = () => {
     if (!user || user.role !== 'admin') {
       navigate('/login')
     }
-  }, [user,navigate])
+  }, [user, navigate])
 
   const [courses, setCourses] = useState([])
   const [loading, setLoading] = useState(true)
@@ -64,7 +64,7 @@ const Admin = () => {
     setError('')
     try {
       const data = await getAllCoursesAPI()
-      setCourses(data)
+      setCourses(data.courses)
     } catch (err) {
       setError(err.message)
     } finally {

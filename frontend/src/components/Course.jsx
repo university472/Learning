@@ -1,8 +1,12 @@
-import { Link } from "react-router-dom";
+import { Link } from 'react-router-dom'
 
 const Course = ({ courses, limit }) => {
   // Course logic (Home page mein only tree cards display ke liye)
-  const displayedCourses = limit ? courses.slice(0, limit) : courses;
+  const displayedCourses = Array.isArray(courses)
+    ? limit
+      ? courses.slice(0, limit)
+      : courses
+    : []
 
   return (
     <div className="grid md:grid-cols-3 gap-8 mt-12">
@@ -12,7 +16,7 @@ const Course = ({ courses, limit }) => {
           className="bg-light rounded-xl shadow-md p-5 hover:shadow-xl transition"
         >
           <img
-            src={course.thumbnail}
+            src={course.image}
             alt={course.title}
             className="h-48 w-full object-contain rounded-lg"
           />
@@ -36,7 +40,7 @@ const Course = ({ courses, limit }) => {
         </div>
       ))}
     </div>
-  );
-};
+  )
+}
 
-export default Course;
+export default Course
